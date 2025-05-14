@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 # BDG2 lives outside the repo
 data/bdg2
+cache
