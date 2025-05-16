@@ -1,0 +1,17 @@
+{
+  "point": {
+    "best_iteration": 687,
+    "rows_fit": 1182090,
+    "rows_early_stop": 259778
+  },
+  "q10": {
+    "best_iteration": 267,
+    "rows_fit": 1182090,
+    "rows_early_stop": 259778
+  },
+  "q90": {
+    "best_iteration": 132,
+    "rows_fit": 1182090,
+    "rows_early_stop": 259778
+  }
+}
