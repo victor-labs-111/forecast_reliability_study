@@ -1,5 +1,5 @@
-"""Interval strategies. Residuals are scaled by the meter's 28-day mean s:
-r = (y - point) / s, interval = [point + s * q_lo, point + s * q_hi].
+"""Interval strategies. Residuals are scaled by n = max(28-day mean, 1 kWh):
+r = (y - point) / n, interval = [point + n * q_lo, point + n * q_hi].
 
 S0 source split conformal  per-horizon quantiles of source-site residuals
 S1 source CQR               LightGBM 10% / 90% quantile models, conformalised
@@ -39,8 +39,12 @@ def conformal_upper(scores, alpha=C.ALPHA):
     return float(s[k - 1]) if k <= len(s) else math.inf
 
 
+def norm(df):
+    return np.maximum(df.scale.to_numpy(), C.NORM_FLOOR_KWH)
+
+
 def residuals(df):
-    return (df.actual - df.point) / df.scale
+    return (df.actual - df.point) / norm(df)
 
 
 def fit_s0(cal):
@@ -50,8 +54,10 @@ def fit_s0(cal):
 
 
 def fit_s1(cal):
-    y = cal.actual / cal.scale
-    score = np.maximum(cal.q10 - y, y - cal.q90)
+    """CQR score in kWh / n: how far y falls outside [q10, q90] (quantile
+    models predict y / scale)."""
+    s, n = cal.scale.to_numpy(), norm(cal)
+    score = np.maximum(cal.q10 * s - cal.actual, cal.actual - cal.q90 * s) / n
     return {h: conformal_upper(score[cal.h == h]) for h in range(24)}
 
 
@@ -86,24 +92,24 @@ def fit_s3(budget, s0):
 
 def apply(df, strategy, params, s0=None):
     """Add lo / hi (kWh) for one strategy."""
-    p, s = df.point.to_numpy(), df.scale.to_numpy()
+    p, s, n = df.point.to_numpy(), df.scale.to_numpy(), norm(df)
     if strategy == "S0":
         ql = df.h.map(lambda h: params[h][0]).to_numpy()
         qh = df.h.map(lambda h: params[h][1]).to_numpy()
-        lo, hi = p + s * ql, p + s * qh
+        lo, hi = p + n * ql, p + n * qh
     elif strategy == "S1":
         Q = df.h.map(params).to_numpy()
-        lo, hi = (df.q10.to_numpy() - Q) * s, (df.q90.to_numpy() + Q) * s
+        lo, hi = df.q10.to_numpy() * s - Q * n, df.q90.to_numpy() * s + Q * n
     elif strategy == "S2":
         key = list(zip(df.site_id, df.h))
         ql = np.array([params.get(k, (-math.inf, math.inf))[0] for k in key])
         qh = np.array([params.get(k, (-math.inf, math.inf))[1] for k in key])
-        lo, hi = p + s * ql, p + s * qh
+        lo, hi = p + n * ql, p + n * qh
     elif strategy == "S3":
         lam = df.site_id.map(params).to_numpy()
         ql = df.h.map(lambda h: s0[h][0]).to_numpy()
         qh = df.h.map(lambda h: s0[h][1]).to_numpy()
-        lo, hi = p + s * lam * ql, p + s * lam * qh
+        lo, hi = p + n * lam * ql, p + n * lam * qh
     else:
         raise ValueError(strategy)
     return np.clip(lo, 0, None), hi

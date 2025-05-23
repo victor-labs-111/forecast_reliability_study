@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from shiftcal import config as C
-from shiftcal.conformal import conformal_bounds, conformal_upper
+from shiftcal.conformal import apply, conformal_bounds, conformal_upper, fit_s0
 from shiftcal.metrics import gap_pp, summary, week_of
 
 
@@ -38,6 +38,24 @@ def test_exchangeable_coverage_is_close_to_nominal():
         cover.append(((r[100:] >= lo) & (r[100:] <= hi)).mean())
     assert abs(np.mean(cover) - C.NOMINAL) < 0.02
     assert np.mean(cover) >= C.NOMINAL - 0.005
+
+
+def frame(n=48, scale=10.0, err=1.0):
+    return pd.DataFrame({"h": np.tile(np.arange(24), n // 24), "site_id": "X", "scale": scale,
+                         "point": 100.0, "actual": 100.0 + err * np.linspace(-1, 1, n)})
+
+
+def test_norm_floor_for_tiny_meters():
+    df = frame(scale=0.01)
+    s0 = {h: (-1.0, 1.0) for h in range(24)}
+    lo, hi = apply(df, "S0", s0)
+    assert np.allclose(hi - lo, 2 * C.NORM_FLOOR_KWH)       # floor, not 0.02
+
+
+def test_fit_s0_per_horizon():
+    df = frame(n=24 * 50)
+    q = fit_s0(df)
+    assert set(q) == set(range(24))
 
 
 def test_summary_width_and_gap():

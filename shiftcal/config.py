@@ -11,7 +11,7 @@ RESULTS = ROOT / "results"
 MANIFESTS = ROOT / "manifests"
 PROTOCOL = ROOT / "protocol"
 
-# fixed local clock, as in project 11
+# fixed local clock, as in energy ops forecast project
 START = "2016-01-01"
 N_HOURS = 17544
 ISSUE_HOUR = 18
@@ -28,12 +28,15 @@ PERIODS = {  # issue dates, inclusive
     "target_budget": ("2017-04-01", "2017-04-14"),  # 14 days of early target data (few-shot only)
     "eval": ("2017-04-15", "2017-12-30"),           # same dates for source and targets
 }
-MIN_RECENT_COVERAGE = 0.5   # model-eligible issue/meter pairs, as in project 11
+MIN_RECENT_COVERAGE = 0.5   # model-eligible issue/meter pairs, as in energy ops forecast project
+# residuals and widths are scaled by max(28-day mean, NORM_FLOOR_KWH): meters
+# with a near-zero recent mean gave scaled residuals in the hundreds (pilot)
+NORM_FLOOR_KWH = 1.0
 LAMBDA_GRID = tuple(round(0.5 + 0.01 * i, 2) for i in range(451))   # 0.50 .. 5.00
 N_BOOT = 2000
 SEED = 0
 
-# final-site meter pick (same rule and salt as project 11 used for val/test sites)
+# final-site meter pick (same rule and salt as energy ops forecast project used for val/test sites)
 METER_SALT = "dayahead-ops/meter-pick/v1"
 METERS_PER_SITE = 20
 MIN_COVERAGE_2017 = 0.7
