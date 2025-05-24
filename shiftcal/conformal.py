@@ -8,6 +8,7 @@ S2 target conformal         per-site, per-horizon quantiles of the site's own
                             residuals from the early-data budget
 S3 rescaled source          S0 quantiles times one factor per site, the
                             smallest that covers the site's budget residuals
+                            (capped at the top of the grid, 5.0, and flagged)
 """
 import math
 
@@ -81,13 +82,17 @@ def fit_s3(budget, s0):
         m = (budget.site_id == s).to_numpy()
         rs, l_, h_ = r.to_numpy()[m], lo[m], hi[m]
         need = math.ceil((m.sum() + 1) * (1 - C.ALPHA))
-        lam = math.inf
+        lam = C.LAMBDA_GRID[-1]               # cap: no factor on the grid was enough
         for g in C.LAMBDA_GRID:
             if ((rs >= g * l_) & (rs <= g * h_)).sum() >= need:
                 lam = g
                 break
         out[s] = lam
     return out
+
+
+def capped(lambdas):
+    return sorted(s for s, v in lambdas.items() if v >= C.LAMBDA_GRID[-1])
 
 
 def apply(df, strategy, params, s0=None):

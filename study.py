@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 from shiftcal import config as C
-from shiftcal.conformal import apply, fit_s0, fit_s1, fit_s2, fit_s3
+from shiftcal.conformal import apply, capped, fit_s0, fit_s1, fit_s2, fit_s3
 from shiftcal.data import (dense, load_final_columns, meters_for, pick_final_meters, protocol_is_frozen,
                            weather)
 from shiftcal.metrics import summary, week_of
@@ -178,7 +178,7 @@ def main():
                     "change_pp": 100 * (pooled["target"]["S0"]["coverage"] - pooled["source"]["S0"]["coverage"]),
                     "ci95": ci["primary_change_pp"]},
         "target_site_equal_weight_coverage_S0": float(site_eq.mean()),
-        "s3_lambda": fits["S3"],
+        "s3_lambda": fits["S3"], "s3_capped_sites": capped(fits["S3"]),
         "s2_infinite_bounds": int(sum(np.isinf(v[0]) or np.isinf(v[1]) for v in fits["S2"].values())),
         "budget_rows_by_site": budget.groupby("site_id").size().to_dict(),
         "bootstrap": ci,

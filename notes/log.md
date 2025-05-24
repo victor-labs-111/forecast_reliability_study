@@ -9,3 +9,5 @@
 **2025-05-21** pilot on the project-11 val/test sites (exploratory): target coverage 0.850 vs source 0.793 -> +5.7 pp. opposite of what I expected. Lamb breaks the few-shot strategies: S2 widths 55x S0, no S3 factor <= 5 -> infinite intervals. Shrew has only 264 scored hours (meters read 0 in 2017).
 
 **2025-05-23** Lamb: several meters with 28-day means of 0.06-0.5 kWh -> scaled residuals in the hundreds. normaliser floor max(mean, 1 kWh) for every strategy. pilot change +7.0 pp.
+
+**2025-05-24** S3 factor capped at 5 and flagged (Lamb still needs more).

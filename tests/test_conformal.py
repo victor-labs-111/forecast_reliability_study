@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from shiftcal import config as C
-from shiftcal.conformal import apply, conformal_bounds, conformal_upper, fit_s0
+from shiftcal.conformal import apply, capped, conformal_bounds, conformal_upper, fit_s0, fit_s3
 from shiftcal.metrics import gap_pp, summary, week_of
 
 
@@ -50,6 +50,16 @@ def test_norm_floor_for_tiny_meters():
     s0 = {h: (-1.0, 1.0) for h in range(24)}
     lo, hi = apply(df, "S0", s0)
     assert np.allclose(hi - lo, 2 * C.NORM_FLOOR_KWH)       # floor, not 0.02
+
+
+def test_s3_factor_and_cap():
+    s0 = {h: (-0.05, 0.05) for h in range(24)}
+    df = frame(scale=10.0, err=1.0)                       # residuals up to +-0.1 in scaled units
+    lam = fit_s3(df, s0)
+    assert 1.5 <= lam["X"] <= 2.0
+    huge = frame(scale=10.0, err=1000.0)
+    assert fit_s3(huge, s0)["X"] == C.LAMBDA_GRID[-1]
+    assert capped(fit_s3(huge, s0)) == ["X"]
 
 
 def test_fit_s0_per_horizon():
