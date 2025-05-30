@@ -13,3 +13,5 @@
 **2025-05-24** S3 factor capped at 5 and flagged (Lamb still needs more).
 
 **2025-05-27** pilot sensitivity: +5.7 to +8.5 pp leaving one site out, every month positive, building bootstrap [+3.2, +10.6] - wider than the week CI [+5.9, +8.2]. adding the building bootstrap as a robustness check to the protocol.
+
+**2025-05-30** protocol frozen (protocol.json sha256 aa68c73d...). H1: coverage drops on unseen sites. decision rule and uncertainty unit written down before touching the reserved sites.

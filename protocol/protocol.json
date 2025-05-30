@@ -1,0 +1,122 @@
+{
+  "title": "Do 80% intervals calibrated on familiar buildings keep their coverage on unseen sites?",
+  "version": 1,
+  "nominal": 0.8,
+  "periods": {
+    "train": [
+      "2016-01-28",
+      "2016-10-31"
+    ],
+    "early_stop": [
+      "2016-11-01",
+      "2016-12-30"
+    ],
+    "source_cal": [
+      "2017-01-01",
+      "2017-03-31"
+    ],
+    "target_budget": [
+      "2017-04-01",
+      "2017-04-14"
+    ],
+    "eval": [
+      "2017-04-15",
+      "2017-12-30"
+    ]
+  },
+  "target_history_budget_days": 14,
+  "source_calibration_window_days": 90,
+  "norm_floor_kwh": 1.0,
+  "lambda_grid": [
+    0.5,
+    5.0,
+    0.01
+  ],
+  "model_sha256": {
+    "point.txt": "89b8713341e87605c59091faba6a5e752aa6aca424c9417fd72f2155c7d7aa9d",
+    "q10.txt": "19de683068d58d0ee30ffff90680018c4b07d4d0f20ea34936145043bc2e39cd",
+    "q90.txt": "1dd6f4277c186175ac18aa5d4a17d9076fb62e55ac56a692adf7a32534e70af7"
+  },
+  "model": "LightGBM point (L1) + 10%/90% quantile models, project-11 features and parameters, source sites, fitted on 2016-01-28..2016-10-31 issues, early stopping on 2016-11-01..2016-12-30; never refitted",
+  "site_split": {
+    "file": "manifests/site_split.json",
+    "sha256": "fc488c9dce1866cd7d4ee0696f959c5e3b5824f00642ff63c590783175b76af1"
+  },
+  "groups": {
+    "source": [
+      "Bobcat",
+      "Bull",
+      "Eagle",
+      "Gator",
+      "Hog",
+      "Moose",
+      "Panther",
+      "Rat",
+      "Robin",
+      "Wolf"
+    ],
+    "final_targets": [
+      "Cockatoo",
+      "Crow",
+      "Peacock"
+    ],
+    "exploratory_targets": [
+      "Bear",
+      "Fox",
+      "Lamb",
+      "Mouse",
+      "Shrew",
+      "Swan"
+    ]
+  },
+  "final_meter_rule": "per reserved site: meters ordered by sha256('dayahead-ops/meter-pick/v1:'+meter_id), keep those with >= 70% non-missing hours in 2017, at most 20 (the project-11 rule for unseen sites)",
+  "rows_scored": "model-eligible (issue, meter) pairs: 28-day mean > 0 and >= 50% of the last 7 days present; hours with a reading; same rule for every strategy and group",
+  "strategies": {
+    "S0": "zero-shot split conformal: per-horizon equal-tailed conformal quantiles of source residuals (source_cal window), residual = (y - point) / max(28-day mean, 1 kWh)",
+    "S1": "zero-shot CQR: 10%/90% quantile models, per-horizon conformal correction on source_cal",
+    "S2": "few-shot target conformal: per target site and horizon, conformal quantiles of that site's residuals over the 14-day budget",
+    "S3": "few-shot rescaled source: S0 quantiles x one factor per target site, smallest factor on 0.50..5.00 (step 0.01) that covers ceil((n+1)*0.8) of the site's budget residuals; capped at 5.00 and flagged"
+  },
+  "primary_endpoint": "change_pp = 100 * (coverage_target(S0) - coverage_source(S0)) on the evaluation issue dates, all 24 horizons, pooled over meter-hours of the final target sites vs the source sites",
+  "hypothesis": "H1: change_pp < 0 (calibration learned on familiar buildings under-covers unseen sites)",
+  "decision_rule": {
+    "supported": "upper end of the primary 95% CI < 0",
+    "contradicted": "lower end > 0",
+    "inconclusive": "CI contains 0",
+    "robust": "only if the building-level bootstrap CI agrees in sign"
+  },
+  "uncertainty": {
+    "primary": "paired week-block bootstrap over evaluation weeks (Monday start of the issue date); the same weeks are drawn for source and target",
+    "why_weeks": "hours and days of one building are strongly dependent, so hour-level resampling would be far too narrow; with 3 final sites a between-site bootstrap is not possible; weeks keep the within-week dependence and pair source and target on the same dates",
+    "secondary": "building-level bootstrap (meters resampled within source and within target)",
+    "n_boot": 2000,
+    "seed": 0
+  },
+  "secondary": [
+    "signed gap of each strategy on the final targets (pp)",
+    "S1/S2/S3 minus S0 coverage (pp) and width ratio, week-block CIs",
+    "per-site results and paired site contrasts (S1/S2/S3 - S0)",
+    "coverage by horizon",
+    "point error (MAE, nMAE) for source and target",
+    "site-equal-weight target coverage (S0)"
+  ],
+  "sensitivity": [
+    "budget 7 / 14 / 28 days",
+    "source window 30 / 90 days",
+    "coverage by month",
+    "leave one target site out",
+    "building-level bootstrap",
+    "target meters by completeness (>= / < 90% of evaluation issues usable)"
+  ],
+  "pilot": {
+    "sites": "project-11 val/test sites (exploratory, already inspected in energy ops forecast project)",
+    "result": "change +7.0 pp, week CI [+5.9, +8.2], building CI [+3.2, +10.6] - the opposite direction to H1",
+    "protocol_changes_from_pilot": [
+      "normaliser floor of 1 kWh (near-zero meters exploded scaled residuals)",
+      "S3 factor capped at 5.00 (Lamb: no factor on the grid covered its budget window)",
+      "building bootstrap added as robustness check (week CI narrower)"
+    ]
+  },
+  "prior_inspection_disclosure": "Before the site split was drawn (energy ops forecast project), a clock-convention probe was ran over all 19 BDG2 sites, which included aggregate statistics of the 3 reserved sites (weekday load-profile timing in winter vs summer, missing share at the spring clock change, daily temperature peak hour). No coverage, error, model output or calibration quantity of a reserved site had been computed before this protocol was frozen. The project-11 validation/test sites were inspected in energy ops forecast project and are used here only as exploratory targets.",
+  "readings": "docs/literature.md"
+}
