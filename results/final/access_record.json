@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "aa68c73d227033095be1b6a53721b74e0c892b7ff7916c2178a63cf31829c1a2",
+  "reserved_columns_read": 167,
+  "meters_selected": 45,
+  "meters_by_site": {
+    "Cockatoo": 20,
+    "Crow": 5,
+    "Peacock": 20
+  },
+  "manifest_sha256": "60dc96a4ace06eaf60a9276186bafb8aa93daaba4358fa01fa282b9493c942a5"
+}

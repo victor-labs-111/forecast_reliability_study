@@ -15,3 +15,5 @@
 **2025-05-27** pilot sensitivity: +5.7 to +8.5 pp leaving one site out, every month positive, building bootstrap [+3.2, +10.6] - wider than the week CI [+5.9, +8.2]. adding the building bootstrap as a robustness check to the protocol.
 
 **2025-05-30** protocol frozen (protocol.json sha256 aa68c73d...). H1: coverage drops on unseen sites. decision rule and uncertainty unit written down before touching the reserved sites.
+
+**2025-06-02** first read of the reserved sites. 45 meters (Cockatoo 20, Crow 5, Peacock 20). change **+7.9 pp [+7.0, +9.0]**, building [+3.7, +12.2] -> H1 contradicted. few-shot: pooled ~0.79 but Crow 0.68 (S2).
