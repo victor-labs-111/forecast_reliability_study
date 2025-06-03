@@ -17,3 +17,5 @@
 **2025-05-30** protocol frozen (protocol.json sha256 aa68c73d...). H1: coverage drops on unseen sites. decision rule and uncertainty unit written down before touching the reserved sites.
 
 **2025-06-02** first read of the reserved sites. 45 meters (Cockatoo 20, Crow 5, Peacock 20). change **+7.9 pp [+7.0, +9.0]**, building [+3.7, +12.2] -> H1 contradicted. few-shot: pooled ~0.79 but Crow 0.68 (S2).
+
+**2025-06-03** sensitivity on the final sites: budget 7/14/28 and source window barely matter; every month +6.4 to +10.4 pp.

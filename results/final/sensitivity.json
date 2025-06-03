@@ -1,0 +1,150 @@
+{
+  "group": "final",
+  "budget": [
+    {
+      "budget_days": 7,
+      "strategy": "S2",
+      "coverage": 0.7818742493349937,
+      "gap_pp": -1.8125750665006324,
+      "rel_width": 0.2340609140248485,
+      "minus_S0_pp": -9.167876327249413,
+      "capped_sites": ""
+    },
+    {
+      "budget_days": 7,
+      "strategy": "S3",
+      "coverage": 0.7981438771525204,
+      "gap_pp": -0.1856122847479602,
+      "rel_width": 0.22447190655482582,
+      "minus_S0_pp": -7.540913545496741,
+      "capped_sites": ""
+    },
+    {
+      "budget_days": 14,
+      "strategy": "S2",
+      "coverage": 0.7856027057098436,
+      "gap_pp": -1.439729429015646,
+      "rel_width": 0.21641662724015548,
+      "minus_S0_pp": -8.795030689764427,
+      "capped_sites": ""
+    },
+    {
+      "budget_days": 14,
+      "strategy": "S3",
+      "coverage": 0.792510665890519,
+      "gap_pp": -0.748933410948105,
+      "rel_width": 0.2196349223871182,
+      "minus_S0_pp": -8.104234671696886,
+      "capped_sites": ""
+    },
+    {
+      "budget_days": 28,
+      "strategy": "S2",
+      "coverage": 0.7877358838136361,
+      "gap_pp": -1.2264116186363916,
+      "rel_width": 0.2167673523572451,
+      "minus_S0_pp": -8.581712879385172,
+      "capped_sites": ""
+    },
+    {
+      "budget_days": 28,
+      "strategy": "S3",
+      "coverage": 0.7957491176232195,
+      "gap_pp": -0.4250882376780507,
+      "rel_width": 0.2227876707523332,
+      "minus_S0_pp": -7.780389498426832,
+      "capped_sites": ""
+    }
+  ],
+  "source_window": {
+    "90_days": {
+      "source_cov": 0.7941186374385794,
+      "target_cov": 0.8735530126074879,
+      "target_rel_width": 0.3218131459722367,
+      "change_pp": 7.9434375168908495
+    },
+    "30_days": {
+      "source_cov": 0.8005009493170875,
+      "target_cov": 0.8796283333210525,
+      "target_rel_width": 0.3271946155906095,
+      "change_pp": 7.912738400396502
+    }
+  },
+  "by_month": [
+    {
+      "month": 4,
+      "source_cov": 0.7882111673865084,
+      "target_cov": 0.8920303722452003,
+      "change_pp": 10.38192048586919
+    },
+    {
+      "month": 5,
+      "source_cov": 0.7665171746737862,
+      "target_cov": 0.866692588383083,
+      "change_pp": 10.017541370929683
+    },
+    {
+      "month": 6,
+      "source_cov": 0.7857725615826229,
+      "target_cov": 0.8862906215247744,
+      "change_pp": 10.051805994215158
+    },
+    {
+      "month": 7,
+      "source_cov": 0.8116564017572174,
+      "target_cov": 0.8948470618098744,
+      "change_pp": 8.319066005265697
+    },
+    {
+      "month": 8,
+      "source_cov": 0.8211120296157856,
+      "target_cov": 0.8881309259317207,
+      "change_pp": 6.701889631593517
+    },
+    {
+      "month": 9,
+      "source_cov": 0.7916545799397523,
+      "target_cov": 0.8557248095892122,
+      "change_pp": 6.407022964945986
+    },
+    {
+      "month": 10,
+      "source_cov": 0.8109343348784233,
+      "target_cov": 0.878630424988737,
+      "change_pp": 6.769609011031374
+    },
+    {
+      "month": 11,
+      "source_cov": 0.7874448763962781,
+      "target_cov": 0.8578831454851664,
+      "change_pp": 7.043826908888828
+    },
+    {
+      "month": 12,
+      "source_cov": 0.7797403841965413,
+      "target_cov": 0.8488954641740358,
+      "change_pp": 6.915507997749448
+    }
+  ],
+  "leave_one_site_out": {
+    "Cockatoo": 9.530913506185545,
+    "Crow": 7.673129750607288,
+    "Peacock": 6.7800314100086805
+  },
+  "building_bootstrap_change_pp": {
+    "lo": 3.686437601299036,
+    "hi": 12.154187136126938,
+    "n_source_meters": 192,
+    "n_target_meters": 45
+  },
+  "completeness": {
+    "usable_90pct_plus": {
+      "meters": 39,
+      "target_cov_S0": 0.8687839185995008
+    },
+    "usable_below_90pct": {
+      "meters": 6,
+      "target_cov_S0": 0.9121420197621839
+    }
+  }
+}
