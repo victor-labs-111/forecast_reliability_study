@@ -1,6 +1,6 @@
 # log
 
-**2025-05-10** same BDG2 archive as project 11 (md5 checked again). copied the project-11 site split unchanged (sha256 fc488c9d...) and its meter manifest. reserved sites stay unread until the protocol is frozen.
+**2025-05-10** same BDG2 archive as energy ops forecast project (md5 checked again). copied the project-11 site split unchanged (sha256 fc488c9d...) and its meter manifest. reserved sites stay unread until the protocol is frozen.
 
 **2025-05-12** readings: WILDS (sites as domains), CQR, Angelopoulos & Bates (exchangeability), covariate-shift / beyond-exchangeability conformal, adaptive conformal. matrix in docs/literature.md.
 
@@ -19,3 +19,5 @@
 **2025-06-02** first read of the reserved sites. 45 meters (Cockatoo 20, Crow 5, Peacock 20). change **+7.9 pp [+7.0, +9.0]**, building [+3.7, +12.2] -> H1 contradicted. few-shot: pooled ~0.79 but Crow 0.68 (S2).
 
 **2025-06-03** sensitivity on the final sites: budget 7/14/28 and source window barely matter; every month +6.4 to +10.4 pp.
+
+**2025-06-06** post hoc: coverage vs site nMAE over 18 sites, rho = -0.81. relative width is ~0.32 everywhere -> easy sites over-covered, hard ones under-covered. not in the protocol, labelled exploratory.

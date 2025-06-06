@@ -1,0 +1,7 @@
+{
+  "label": "post-hoc, exploratory",
+  "sites": 18,
+  "spearman_rho_nmae_vs_coverage": -0.8063016528925622,
+  "p_value": 5.317562968128563e-05,
+  "note": "sites with n < 1000 scored hours dropped (Shrew)"
+}
