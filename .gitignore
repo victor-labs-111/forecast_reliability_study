@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
-# BDG2 lives outside the repo
+.venv/
+.pytest_cache/
+# data (may be a symlink) and cached arrays / predictions stay local
 data/bdg2
 cache
